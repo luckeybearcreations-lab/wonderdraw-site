@@ -1,33 +1,31 @@
+// WonderDraw Worker (rebuild, Nov 2026). Deploy with:  npx wrangler deploy
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "wonderdraw",
   "main": "src/index.js",
-  "compatibility_date": "2026-05-01",
+  "compatibility_date": "2025-09-01",
+  // Keep the variables already set in the Cloudflare dashboard (SITE_URL, FROM_EMAIL, etc.).
+  "keep_vars": true,
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "html_handling": "drop-trailing-slash",
+    "run_worker_first": true,
     "not_found_handling": "404-page",
-    "run_worker_first": ["/*"]
+    "html_handling": "auto-trailing-slash"
   },
-  "routes": [{ "pattern": "wonderdraw.shopluckybears.com", "custom_domain": true }],
-  // After wonderdraw.net is on Cloudflare, attach it under
-  // Workers & Pages → wonderdraw → Settings → Domains & Routes, and change SITE_URL.
-
-  // Orders (KV) and uploaded drawings / finished art (R2).
-  "kv_namespaces": [{ "binding": "ORDERS", "id": "e8276ca1adc248d48237ecb9219b7875" }],
-  "r2_buckets": [{ "binding": "FILES", "bucket_name": "wonderdraw-orders" }],
-
-  "vars": {
-    "SITE_URL": "https://wonderdraw.shopluckybears.com",
-    "ADMIN_EMAIL": "luckeybearcreations@gmail.com",
-    "FROM_EMAIL": "wonderdraw@shopluckybears.com",
-    "REPLY_TO": "hello@shopluckybears.com",
-    "REPLICATE_MODEL": "black-forest-labs/flux-kontext-pro"
-  }
-  // Secrets (set with `npx wrangler secret put NAME`, never commit them):
-  //   STRIPE_SECRET_KEY    restricted key with read access to Checkout Sessions
-  //   REPLICATE_API_TOKEN  from replicate.com/account/api-tokens
-  //   LINK_SECRET          any long random string; signs the private links in emails
-  //   RESEND_API_KEY       from resend.com/api-keys (sending access, shopluckybears.com)
+  "kv_namespaces": [
+    { "binding": "ORDERS", "id": "e8276ca1adc248d48237ecb9219b7875" }
+  ],
+  "r2_buckets": [
+    { "binding": "FILES", "bucket_name": "wonderdraw-orders" }
+  ],
+  "routes": [
+    { "pattern": "wonderdraw.shopluckybears.com", "custom_domain": true }
+    // After wonderdraw.net is moved to Cloudflare DNS, add:
+    // { "pattern": "wonderdraw.net", "custom_domain": true },
+    // { "pattern": "www.wonderdraw.net", "custom_domain": true }
+  ],
+  // Once a day at 8 AM Central: sends WonderDraw Club gift months that have come due.
+  "triggers": { "crons": ["0 14 * * *"] },
+  "observability": { "enabled": true }
 }
