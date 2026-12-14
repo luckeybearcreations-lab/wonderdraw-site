@@ -1,82 +1,123 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Order received | WonderDraw</title>
-  <meta name="description" content="Your WonderDraw order is in. Here is how to send the drawing.">
-  <meta name="robots" content="noindex, nofollow">
-  <link rel="canonical" href="https://wonderdraw.shopluckybears.com/thanks">
-  <meta property="og:title" content="Order received | WonderDraw">
-  <meta property="og:description" content="Your WonderDraw order is in. Here is how to send the drawing.">
-  <meta property="og:url" content="https://wonderdraw.shopluckybears.com/thanks">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://wonderdraw.shopluckybears.com/images/logo.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
-  <script src="/config.js" defer></script>
-  <script src="/site.js" defer></script>
-  <script src="/order.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send your drawing | WonderDraw</title>
+<meta name="description" content="Upload your child's drawing for your WonderDraw order.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://wonderdraw.shopluckybears.com/thanks">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WonderDraw by Luckey Bear Creations">
+<meta property="og:title" content="Send your drawing | WonderDraw">
+<meta property="og:description" content="Upload your child's drawing for your WonderDraw order.">
+<meta property="og:url" content="https://wonderdraw.shopluckybears.com/thanks">
+<meta property="og:image" content="https://wonderdraw.shopluckybears.com/images/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbf7ef">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Figtree:wght@400;600;700&family=Fraunces:opsz,wght,SOFT@9..144,600..700,50..100&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script src="/site.js" defer></script>
+
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="/"><img src="/images/logo.jpg" alt="Luckey Bear Creations" width="48" height="42"><span>WonderDraw</span></a>
-    <nav aria-label="Main">
-      <a href="/#how-it-works">How it works</a>
-      <a href="/#packages">Packages</a>
-      <a href="/keepsakes">Keepsakes</a>
-      <a href="/contact">Contact</a>
-    </nav>
-  </header>
-  <main>
-    <section class="section narrow" data-upload hidden>
-      <h1>Thank you! Now send us the drawing.</h1>
-      <p class="lead">Your <b data-package>order</b> is paid. Add a photo of the drawing below and we'll start right away.</p>
-      <form class="stack" data-upload-form>
-        <label>Photo of the drawing<br><input type="file" name="photo" accept="image/*" required></label>
-        <p class="form-note">Lay it flat in good light and fill the frame. JPG, PNG or HEIC up to 15 MB.</p>
-        <label>Art style<br><select name="style">
-          <option value="storybook">Storybook illustration</option>
-          <option value="watercolor">Watercolor painting</option>
-          <option value="cartoon3d">3D animated movie</option>
-          <option value="papercut">Paper cutout collage</option>
-        </select></label>
-        <label>What does the drawing show? (optional)<br><textarea name="story" rows="3" maxlength="600" placeholder="It's our dog Max flying over Grandma's house"></textarea></label>
-        <label data-scene hidden>Background scene you'd like (optional)<br><input type="text" name="scene" maxlength="300" placeholder="A starry night sky over the ocean"></label>
-        <label class="check"><input type="checkbox" name="consent" value="yes" required> <span>I'm the child's parent or guardian and agree to the <a href="/privacy-consent">privacy &amp; consent terms</a>.</span></label>
-        <p class="form-error" data-error hidden></p>
-        <button class="btn btn-primary" type="submit">Send my drawing</button>
-      </form>
-    </section>
-    <section class="section narrow" data-upload-done hidden>
-      <h1>Got it! Your art is being made.</h1>
-      <p class="lead">We'll email your private proof within 5 business days, usually much sooner.</p>
-    </section>
-    <section class="section narrow" data-fallback>
-      <h1>Thank you! Next, send us the drawing.</h1>
-      <ol>
-        <li>Find your receipt email from Stripe.</li>
-        <li>Reply to it with a clear, well-lit photo of the drawing.</li>
-        <li>Add a sentence or two about what the drawing shows, and confirm you're the child's parent or guardian.</li>
-      </ol>
-      <p>Your private proof will be ready within 5 business days. Questions? <a href="/contact?topic=existing-order">Contact us</a>.</p>
-    </section>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/images/logo-256.webp" alt="" width="44" height="44"><span>WonderDraw<small>by Luckey Bear Creations</small></span></a>
+<button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" class="nav" aria-label="Main"><a href="/#how-it-works">How it works</a><a href="/#packages">Prices</a><a href="/club">Club</a><a href="/keepsakes">Keepsakes</a><a href="/guides">Guides</a><a href="/contact">Contact</a><a class="btn btn-primary btn-small" href="/#packages">Start an order</a></nav>
+</div></header>
+<main id="main">
 
-  </main>
-  <footer class="site-footer">
-    <div class="footer-brand"><img src="/images/logo.jpg" alt="Luckey Bear Creations" width="40" height="35"><p>WonderDraw is a creative service from Luckey Bear Creations LLC.</p></div>
-    <nav aria-label="Footer">
-      <a href="/#how-it-works">How it works</a>
-      <a href="/#packages">Packages</a>
-      <a href="/keepsakes">Post-proof keepsakes</a>
-      <a href="/guides">Guides</a>
-      <a href="/contact">Contact / support</a>
-      <a href="/privacy-consent">Privacy &amp; guardian consent</a>
-      <a href="/terms">Terms / order expectations</a>
-    </nav>
-    <p class="fine">&copy; <span data-year>2026</span> Luckey Bear Creations LLC</p>
-  </footer>
-  <a class="gus-home-badge" href="https://www.shopluckybears.com/gus" aria-label="Back to Gus' card" title="Back to Gus' card"><img src="/home-badge.webp" alt="" width="52" height="52" decoding="async"><span class="gus-home-badge-label" aria-hidden="true">Gus' card</span></a>
+<section class="section"><div class="narrow">
+  <div id="checking"><h1>One second…</h1><p class="lead">Finding your order.</p></div>
+
+  <div id="missing" hidden>
+    <h1>We couldn't find your order on this page</h1>
+    <p class="lead">No problem, your payment is safe. Reply to your Stripe receipt email with a photo of the drawing and we'll take it from there.</p>
+    <p>Or <a href="/contact?topic=existing-order">send us a note</a> and a real person will sort it out.</p>
+  </div>
+
+  <div id="upload" hidden>
+    <p class="hand">Thank you!</p>
+    <h1>Now send us the drawing</h1>
+    <p class="lead">Your <b data-package>order</b> is paid. This takes about two minutes. <span id="month-line" hidden>This is for your <b id="month-name"></b> Club month.</span></p>
+    <p id="left-line" class="fine" hidden></p>
+    <form id="upload-form" class="stack" novalidate>
+      <label id="dropzone" class="dropzone" for="photo">
+        <img id="preview" alt="Preview of your photo" hidden>
+        <b id="drop-label">Tap to choose a photo, or drop it here</b>
+        <span class="field-hint">Flat, in daylight, filling the frame. JPG, PNG, WEBP or HEIC. <a href="/guides/photo-tips" target="_blank" rel="noopener">Photo tips</a></span>
+        <input id="photo" name="photo" type="file" accept="image/*,.heic,.heif">
+      </label>
+      <fieldset class="styles"><legend>Pick a style</legend>
+        <label class="style-opt"><input type="radio" name="style" value="storybook" checked><span><i class="sw-storybook"></i>Storybook</span></label>
+        <label class="style-opt"><input type="radio" name="style" value="watercolor"><span><i class="sw-watercolor"></i>Watercolor</span></label>
+        <label class="style-opt"><input type="radio" name="style" value="cartoon3d"><span><i class="sw-cartoon3d"></i>3D cartoon</span></label>
+        <label class="style-opt"><input type="radio" name="style" value="papercut"><span><i class="sw-papercut"></i>Paper cut-out</span></label>
+      </fieldset>
+      <label>What's in the drawing? <span class="field-hint">In your kid's words if you can. "That's Biscuit, he's chasing his red ball."</span><textarea name="story" maxlength="600" rows="4"></textarea></label>
+      <label id="scene-field" hidden>Describe the background scene <span class="field-hint">Bundle only. "A sunny park with a big oak tree."</span><textarea name="scene" maxlength="300" rows="3"></textarea></label>
+      <label class="check"><input type="checkbox" name="consent" value="yes"> <span>I'm this child's parent or guardian (or have their permission), and I agree to the <a href="/privacy-consent" target="_blank" rel="noopener">privacy terms</a>.</span></label>
+      <div id="bar" class="progress" hidden><i id="bar-fill"></i></div>
+      <p id="upload-error" class="error" role="alert"></p>
+      <button class="btn btn-primary" type="submit">Send the drawing</button>
+    </form>
+
+    <div id="gift-box" class="card soft" style="margin-top:36px" hidden>
+      <h3>Is this a gift? Send the upload link to them</h3>
+      <p class="form-note">If someone else has the drawing, we'll email them this upload page and they'll get the proof.</p>
+      <form id="gift-form" class="stack">
+        <label>Their email<input type="email" name="to" required maxlength="120"></label>
+        <label>Your name<input type="text" name="from" required maxlength="60"></label>
+        <label>A short note <span class="field-hint">Optional</span><textarea name="note" maxlength="300" rows="3"></textarea></label>
+        <p id="gift-msg" class="error" role="alert"></p>
+        <button class="btn" type="submit">Send the gift link</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="done" hidden>
+    <p class="hand">Got it!</p>
+    <h1>We have the drawing</h1>
+    <p class="lead">Your <b data-package>order</b> is in. You'll get an email with a private proof within 5 business days.</p>
+    <p id="more-line" class="fine" hidden></p>
+    <div class="note green">Add <b>hello@shopluckybears.com</b> to your contacts so the proof doesn't land in spam.</div>
+    <div class="cta-row"><button id="another" class="btn btn-primary" type="button" hidden>Send another drawing</button></div>
+    <div class="cta-row"><a class="btn" href="/keepsakes">See keepsakes</a><a class="btn btn-ghost" href="/">Back to WonderDraw</a></div>
+  </div>
+
+  <div id="sent" hidden>
+    <h1>Gift link sent</h1>
+    <p class="lead">We emailed the upload link to <b id="sent-to"></b>. Once they send the drawing, the proof goes to them.</p>
+  </div>
+</div></section>
+<script src="/upload.js" defer></script>
+
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot">
+  <div>
+    <div class="foot-brand"><img src="/images/logo-256.webp" alt="Luckey Bear Creations logo" width="72" height="72" loading="lazy">
+      <div><p><b>WonderDraw</b> is a small family art service from Luckey Bear Creations LLC in Minot, North Dakota. Every piece is checked by a real person before it reaches you.</p>
+      <p class="fine">Questions? <a href="mailto:hello@shopluckybears.com">hello@shopluckybears.com</a></p></div></div>
+    <div class="foot-sites"><a href="https://shopluckybears.com">shopluckybears.com</a><a href="https://luckybeartap.com">luckybeartap.com</a></div>
+  </div>
+  <div><h4>WonderDraw</h4><ul>
+    <li><a href="/#how-it-works">How it works</a></li><li><a href="/#packages">Packages &amp; prices</a></li>
+    <li><a href="/club">WonderDraw Club</a></li><li><a href="/keepsakes">Canvas &amp; mug keepsakes</a></li>
+    <li><a href="/guides">Guides for parents</a></li></ul></div>
+  <div><h4>Help</h4><ul>
+    <li><a href="/contact">Contact &amp; support</a></li><li><a href="https://billing.stripe.com/p/login/6oU6oI7MEfzX2qT4P21sQ01">Manage Club membership</a></li>
+    <li><a href="/privacy-consent">Privacy &amp; guardian consent</a></li><li><a href="/terms">Terms &amp; order expectations</a></li></ul></div>
+</div>
+<div class="foot-bottom"><p class="fine">&copy; 2026 Luckey Bear Creations LLC</p><p class="fine">Payments are handled by Stripe. We never see your card number.</p></div>
+</div></footer>
+<a class="gus-home-badge" href="https://www.shopluckybears.com/gus" title="Back to Gus' card"><img src="/home-badge.webp" alt="" width="36" height="36"><span>Gus' card</span></a>
 </body>
 </html>
