@@ -2,15 +2,18 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "wonderdraw",
   "main": "src/index.js",
-  "compatibility_date": "2026-05-01",
+  "compatibility_date": "2025-09-01",
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "html_handling": "drop-trailing-slash",
+    "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/*"]
+    "run_worker_first": true
   },
   "routes": [{ "pattern": "wonderdraw.shopluckybears.com", "custom_domain": true }],
+  // Daily at 14:00 UTC (8 AM Central): sends Club gift months that have come due.
+  "triggers": { "crons": ["0 14 * * *"] },
+  "observability": { "enabled": true, "head_sampling_rate": 1 },
   // After wonderdraw.net is on Cloudflare, attach it under
   // Workers & Pages → wonderdraw → Settings → Domains & Routes, and change SITE_URL.
 
@@ -30,4 +33,5 @@
   //   REPLICATE_API_TOKEN  from replicate.com/account/api-tokens
   //   LINK_SECRET          any long random string; signs the private links in emails
   //   RESEND_API_KEY       from resend.com/api-keys (sending access, shopluckybears.com)
+  //   STRIPE_WEBHOOK_SECRET  signing secret (whsec_...) of the Stripe webhook that points at /api/stripe-webhook
 }

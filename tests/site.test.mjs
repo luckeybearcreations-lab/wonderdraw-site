@@ -29,7 +29,7 @@ test("internal links point at pages that exist", async () => {
 });
 
 test("no MadeThis or old platform leftovers", async () => {
-  for (const file of [...pages, "config.js", "site.js"]) {
+  for (const file of [...pages, "site.js"]) {
     assert.doesNotMatch(await read(file), /madethis|convex\.cloud/i, file);
   }
 });
@@ -40,20 +40,20 @@ test("thank-you and 404 pages stay out of search", async () => {
   assert.doesNotMatch(await read("index.html"), /noindex/);
 });
 
-test("every package button has a fallback and a config entry", async () => {
+test("every package button goes to its /go/ checkout link", async () => {
   const html = await read("index.html");
-  const config = await read("config.js");
+  const worker = await readFile(new URL("../src/index.js", import.meta.url), "utf8");
   for (const key of ["spark", "reveal", "bundle", "club"]) {
-    assert.match(html, new RegExp(`data-buy="${key}" href="/contact\\?`), key);
-    assert.match(config, new RegExp(`${key}: \\{ price:`), key);
+    assert.match(html, new RegExp(`href="/go/${key}"`), key);
+    assert.match(worker, new RegExp(`${key}: "https://buy\\.stripe\\.com/`), key);
   }
 });
 
-test("Stripe links in config are real Payment Links when set", async () => {
-  const config = await read("config.js");
-  for (const [, link] of config.matchAll(/link: "([^"]*)"/g)) {
-    if (link) assert.match(link, /^https:\/\/(buy|checkout)\.stripe\.com\//);
-  }
+test("Stripe links in the worker are real Payment Links", async () => {
+  const worker = await readFile(new URL("../src/index.js", import.meta.url), "utf8");
+  const links = [...worker.matchAll(/"(https:\/\/(?:buy|checkout)\.stripe\.com\/[^"]*)"/g)];
+  assert.ok(links.length >= 4, "expected the package and gift Payment Links");
+  for (const [, link] of links) assert.match(link, /^https:\/\/(buy|checkout)\.stripe\.com\/[A-Za-z0-9]+$/);
 });
 
 test("every page links back to Gus' card with the home badge", async () => {
@@ -64,19 +64,17 @@ test("every page links back to Gus' card with the home badge", async () => {
   }
 });
 
-test("promo banner and Club price swap are data-promo and auto-expire Nov 30 2026 11:59:59 PM CT", async () => {
+test("Club is $19/month with a $6 first month (CLUB6) that auto-expires Dec 31 2026 11:59 PM CT", async () => {
   const html = await read("index.html");
-  const config = await read("config.js");
+  const club = await read("club.html");
   const js = await read("site.js");
-  assert.match(html, /<a class="promo-banner" data-promo hidden href="#club">/);
-  assert.match(html, /<article class="club" id="club">/);
-  assert.match(html, /data-promo-button data-buy="club"/);
-  assert.match(config, /bannerText: "WonderDraw Club launch deal — first month \$6 with code CLUB6\. Ends Nov 30\."/);
-  assert.match(config, /clubPrice: "\$6 first month, then \$12\/month"/);
-  const m = config.match(/endsAt: "([^"]+)"/);
-  assert.ok(m && !Number.isNaN(Date.parse(m[1])), "promo.endsAt missing or invalid");
-  assert.equal(m[1], "2026-12-01T05:59:59Z");
-  assert.match(js, /Date\.now\(\) < Date\.parse\(promo\.endsAt\)/);
-  assert.match(js, /\[data-promo\]"\)\.forEach\(function \(el\) \{ el\.remove\(\); \}\)/);
-  await access(new URL("images/lucky-bear-logo-black-bg.jpg", pub));
+  const worker = await readFile(new URL("../src/index.js", import.meta.url), "utf8");
+  assert.match(html, /<div class="notice" data-until="2027-01-01T05:59:00Z">/);
+  assert.match(html, /Club's first month is <b>\$6<\/b> through Dec 31\./);
+  assert.match(html, /<p class="price">\$19 <small>\/ month<\/small><\/p>/);
+  assert.match(html, /<p data-until="2027-01-01T05:59:00Z">First month <b>\$6<\/b> through Dec 31\. The code <span class="coupon">CLUB6<\/span>/);
+  assert.match(club, /href="\/go\/club">Join for \$19\/month<\/a>/);
+  assert.equal(new Date("2027-01-01T05:59:00Z").toISOString(), "2027-01-01T05:59:00.000Z");
+  assert.match(worker, /const CLUB6_ENDS = Date\.parse\("2027-01-01T05:59:00Z"\);/);
+  assert.match(js, /if \(now > Date\.parse\(el\.getAttribute\("data-until"\)\)\) el\.hidden = true;/);
 });
