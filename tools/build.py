@@ -111,15 +111,17 @@ FAQ = [
     ("What kind of photo works best?", "A flat phone photo in daylight, filling the frame, with no shadows across the paper. JPG, PNG, WEBP or HEIC up to 15 MB. Our photo guide has seven quick tips."),
     ("How is the art made?", "We use AI image tools to turn the drawing into finished art, then a real person at Luckey Bear Creations checks every piece. If it doesn't look like your child's drawing anymore, we redo it before you ever see it."),
     ("How long does it take?", "You'll get a private proof within 5 business days of sending the drawing."),
-    ("When should I order for Christmas?", "By December 5. That leaves time for the proof, any changes and a keepsake if you want one."),
+    ("Is it too late for Christmas?", "Not for the Club. Gift the Club and pick Christmas morning as the start, and the family gets their first upload link at 8 AM Central on December 25. For a single drawing, the proof comes within 5 business days of sending it, so it may not be ready by Christmas, and there isn't time left to print a canvas or mug.", GIFT_XMAS),
     ("What if we want changes?", "Magic Reveal includes 1 round of changes and the Big Imagination Bundle includes 2. Club members get 1 round each month. Tell us what to change in plain words on the proof page."),
     ("Is my child's drawing kept private?", "Yes. Drawings, stories and proofs are private by default and only used to make your order. We never post a child's art anywhere unless a parent says yes separately."),
     ("Can I give it as a gift?", "Yes. After checkout you can email the upload link to grandma, an aunt or whoever has the drawing. They upload it, and they get the reveal."),
     ("Can we use the art for a business?", "Packages are for personal family use. Ask us first for anything commercial."),
 ]
-faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in FAQ)
+# An optional third item is a date after which that question hides (site.js handles data-until).
+FAQ = [f if len(f) == 3 else (*f, None) for f in FAQ]
+faq_html = "".join(f'<details{f" data-until=\"{u}\"" if u else ""}><summary>{q}</summary><p>{a}</p></details>' for q, a, u in FAQ)
 faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
+    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a, u in FAQ if not u]}
 biz_ld = {"@context": "https://schema.org", "@type": "Service", "name": "WonderDraw",
           "serviceType": "Custom art from children's drawings",
           "provider": {"@type": "Organization", "name": "Luckey Bear Creations LLC", "url": "https://shopluckybears.com",
