@@ -877,7 +877,7 @@ export function emailHtml(paragraphs, button) {
   const btn = button ? `<p style="margin:24px 0"><a href="${button.url}" style="background:#e4572e;color:#ffffff;padding:13px 24px;border-radius:10px;text-decoration:none;font-weight:bold;display:inline-block;border:2px solid #2b2a33">${esc(button.label)}</a></p><p style="font-size:13px;color:#5d5a68;margin:0 0 16px">Or paste this link: ${button.url}</p>` : "";
   return `<div style="background:#fbf7ef;padding:24px 12px"><div style="max-width:560px;margin:0 auto;background:#fffdf8;border:2px solid #2b2a33;border-radius:14px;padding:28px;font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;color:#2b2a33">
 <p style="margin:0 0 20px;font-family:Georgia,serif;font-size:22px;font-weight:bold">WonderDraw</p>${ps}${btn}<p style="margin:0">Gus at WonderDraw</p></div>
-<p style="max-width:560px;margin:14px auto 0;font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#5d5a68;text-align:center">Luckey Bear Creations LLC · Minot, ND · shopluckybears.com · luckybeartap.com</p></div>`;
+<p style="max-width:560px;margin:14px auto 0;font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#5d5a68;text-align:center">Lucky Bear Creations LLC · Minot, ND · shopluckybears.com · luckybeartap.com</p></div>`;
 }
 
 export async function sign(env, scope, id) {
@@ -929,9 +929,9 @@ function page(title, body, status = 200) {
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Figtree:wght@400;600;700&family=Fraunces:opsz,wght,SOFT@9..144,600..700,50..100&display=swap">
 <link rel="stylesheet" href="/styles.css"></head>
-<body><header class="site-header"><div class="wrap"><a class="brand" href="/"><img src="/images/logo-256.webp" alt="" width="44" height="44"><span>WonderDraw<small>by Luckey Bear Creations</small></span></a></div></header>
+<body><header class="site-header"><div class="wrap"><a class="brand" href="/"><img src="/images/logo-256.webp" alt="" width="44" height="44"><span>WonderDraw<small>by Lucky Bear Creations</small></span></a></div></header>
 <main id="main"><section class="section"><div class="narrow"><h1>${esc(title)}</h1>${body}</div></section></main>
-<footer class="site-footer"><div class="wrap"><div class="foot-bottom" style="border:0;margin:0;padding:0"><p class="fine">&copy; Luckey Bear Creations LLC · <a href="/contact">Contact</a> · <a href="https://shopluckybears.com">shopluckybears.com</a> · <a href="https://luckybeartap.com">luckybeartap.com</a></p></div></div></footer>
+<footer class="site-footer"><div class="wrap"><div class="foot-bottom" style="border:0;margin:0;padding:0"><p class="fine">&copy; Lucky Bear Creations LLC · <a href="/contact">Contact</a> · <a href="https://shopluckybears.com">shopluckybears.com</a> · <a href="https://luckybeartap.com">luckybeartap.com</a></p></div></div></footer>
 <a class="gus-home-badge" href="https://www.shopluckybears.com/gus" title="Back to Gus' card"><img src="/home-badge.webp" alt="" width="36" height="36"><span>Gus' card</span></a></body></html>`,
     { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
 }

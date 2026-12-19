@@ -59,7 +59,7 @@ Needs Node.js (nodejs.org, the LTS button) if `npx` isn't found.
 Your keys and settings already saved in Cloudflare stay as they are.
 
 ## 2. Stripe name (1 minute)
-Stripe Dashboard > Settings > Public details > Business name: change "Lucky Bear Creations" to **Luckey Bear Creations**.
+Stripe Dashboard > Settings > Public details > Business name: set it to **Lucky Bear Creations**.
 
 ## 3. Email safety record (2 minutes)
 Cloudflare > shopluckybears.com > DNS > Add record:
