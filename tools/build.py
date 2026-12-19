@@ -32,7 +32,7 @@ def head(title, desc, path, noindex=False, extra=""):
 {robots}
 <link rel="canonical" href="{SITE}{path}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="WonderDraw by Luckey Bear Creations">
+<meta property="og:site_name" content="WonderDraw by Lucky Bear Creations">
 <meta property="og:title" content="{full}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{SITE}{path}">
@@ -63,7 +63,7 @@ def header(active=""):
     links = "".join(
         f'<a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a>' for h, t in NAV)
     return f"""<header class="site-header"><div class="wrap">
-<a class="brand" href="/"><img src="/images/logo-256.webp" alt="" width="44" height="44"><span>WonderDraw<small>by Luckey Bear Creations</small></span></a>
+<a class="brand" href="/"><img src="/images/logo-256.webp" alt="" width="44" height="44"><span>WonderDraw<small>by Lucky Bear Creations</small></span></a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav id="nav" class="nav" aria-label="Main">{links}<a class="btn btn-primary btn-small" href="/#packages">Start an order</a></nav>
 </div></header>
@@ -74,8 +74,8 @@ def footer():
     return f"""<footer class="site-footer"><div class="wrap">
 <div class="foot">
   <div>
-    <div class="foot-brand"><img src="/images/logo-256.webp" alt="Luckey Bear Creations logo" width="72" height="72" loading="lazy">
-      <div><p><b>WonderDraw</b> is a small family art service from Luckey Bear Creations LLC in Minot, North Dakota. Every piece is checked by a real person before it reaches you.</p>
+    <div class="foot-brand"><img src="/images/logo-256.webp" alt="Lucky Bear Creations logo" width="72" height="72" loading="lazy">
+      <div><p><b>WonderDraw</b> is a small family art service from Lucky Bear Creations LLC in Minot, North Dakota. Every piece is checked by a real person before it reaches you.</p>
       <p class="fine">Questions? <a href="mailto:{EMAIL}">{EMAIL}</a></p></div></div>
     <div class="foot-sites"><a href="https://shopluckybears.com">shopluckybears.com</a><a href="https://luckybeartap.com">luckybeartap.com</a></div>
   </div>
@@ -87,7 +87,7 @@ def footer():
     <li><a href="/contact">Contact &amp; support</a></li><li><a href="{PORTAL}">Manage Club membership</a></li>
     <li><a href="/privacy-consent">Privacy &amp; guardian consent</a></li><li><a href="/terms">Terms &amp; order expectations</a></li></ul></div>
 </div>
-<div class="foot-bottom"><p class="fine">&copy; 2026 Luckey Bear Creations LLC</p><p class="fine">Payments are handled by Stripe. We never see your card number.</p></div>
+<div class="foot-bottom"><p class="fine">&copy; 2026 Lucky Bear Creations LLC</p><p class="fine">Payments are handled by Stripe. We never see your card number.</p></div>
 </div></footer>
 <a class="gus-home-badge" href="https://www.shopluckybears.com/gus" title="Back to Gus' card"><img src="/home-badge.webp" alt="" width="36" height="36"><span>Gus' card</span></a>
 </body>
@@ -109,7 +109,7 @@ PAGES = []
 FAQ = [
     ("How do I send the drawing?", "Right after checkout you land on an upload page. Snap a photo of the drawing, pick a style, tell us the story behind it, and send. If that page doesn't open for any reason, just reply to your Stripe receipt email with the photo."),
     ("What kind of photo works best?", "A flat phone photo in daylight, filling the frame, with no shadows across the paper. JPG, PNG, WEBP or HEIC up to 15 MB. Our photo guide has seven quick tips."),
-    ("How is the art made?", "We use AI image tools to turn the drawing into finished art, then a real person at Luckey Bear Creations checks every piece. If it doesn't look like your child's drawing anymore, we redo it before you ever see it."),
+    ("How is the art made?", "We use AI image tools to turn the drawing into finished art, then a real person at Lucky Bear Creations checks every piece. If it doesn't look like your child's drawing anymore, we redo it before you ever see it."),
     ("How long does it take?", "You'll get a private proof within 5 business days of sending the drawing."),
     ("When should I order for Christmas?", "By December 5. That leaves time for the proof, any changes and a keepsake if you want one."),
     ("What if we want changes?", "Magic Reveal includes 1 round of changes and the Big Imagination Bundle includes 2. Club members get 1 round each month. Tell us what to change in plain words on the proof page."),
@@ -122,7 +122,7 @@ faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
 biz_ld = {"@context": "https://schema.org", "@type": "Service", "name": "WonderDraw",
           "serviceType": "Custom art from children's drawings",
-          "provider": {"@type": "Organization", "name": "Luckey Bear Creations LLC", "url": "https://shopluckybears.com",
+          "provider": {"@type": "Organization", "name": "Lucky Bear Creations LLC", "url": "https://shopluckybears.com",
                        "address": {"@type": "PostalAddress", "addressLocality": "Minot", "addressRegion": "ND", "addressCountry": "US"},
                        "email": EMAIL},
           "areaServed": "US",
@@ -222,12 +222,12 @@ HOME = f"""
   <div>
     <h2>Honest about how it's made</h2>
     <p>We use AI image tools to do the heavy lifting, because that's what lets us keep prices where families can say yes. But a tool doesn't know your kid. A person does.</p>
-    <p>So every piece gets looked at by a real person at Luckey Bear Creations before you see it. If the dog has turned into a cat or the colors aren't theirs anymore, we fix it first.</p>
+    <p>So every piece gets looked at by a real person at Lucky Bear Creations before you see it. If the dog has turned into a cat or the colors aren't theirs anymore, we fix it first.</p>
     <p><a href="/privacy-consent">How we keep drawings private</a></p>
   </div>
   <div class="card soft from-gus">
     <img src="/images/logo-256.webp" alt="" width="120" height="120" loading="lazy">
-    <div><h3>Who's behind it</h3><p>WonderDraw is made by Gus and the small team at Luckey Bear Creations in Minot, North Dakota. We also make Lucky Bear tap bands and cards, and run the Lucky Bears shop.</p>
+    <div><h3>Who's behind it</h3><p>WonderDraw is made by Gus and the small team at Lucky Bear Creations in Minot, North Dakota. We also make Lucky Bear tap bands and cards, and run the Lucky Bears shop.</p>
     <p class="sig">Gus</p></div>
   </div>
 </div></section>
@@ -476,7 +476,7 @@ PRIV = f"""
   <p class="fine">Last updated November 19, 2026</p>
   <p class="lead">Plain version: we use your child's drawing to make your art, we keep it private, and you can ask us to delete it any time.</p>
   <h2>Who we are</h2>
-  <p>WonderDraw is run by Luckey Bear Creations LLC in Minot, North Dakota. Contact: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+  <p>WonderDraw is run by Lucky Bear Creations LLC in Minot, North Dakota. Contact: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
   <h2>Parent or guardian only</h2>
   <p>Orders must be placed by an adult (18+). When you upload a drawing you confirm you're the child's parent or legal guardian, or that you have their permission. We don't collect information directly from children.</p>
   <h2>What we collect</h2>
@@ -509,7 +509,7 @@ TERMS = f"""
 <section class="section"><article class="narrow prose">
   <p class="crumbs"><a href="/">WonderDraw</a> / Terms</p>
   <h1>Terms &amp; order expectations</h1>
-  <p class="fine">Last updated November 19, 2026. WonderDraw is a service of Luckey Bear Creations LLC.</p>
+  <p class="fine">Last updated November 19, 2026. WonderDraw is a service of Lucky Bear Creations LLC.</p>
   <h2>How an order works</h2>
   <p>After checkout, a parent or guardian uploads the drawing and its story. We make the art with AI tools and a person reviews it. You get a private, watermarked proof within 5 business days of sending the drawing. Final files are released when you approve the proof.</p>
   <h2>Changes</h2>
@@ -542,7 +542,7 @@ TERMS = f"""
 PAGES.append(page("/terms", "Terms & order expectations", "WonderDraw order terms: proofs, changes, refunds, Club membership and cancellation, keepsakes and usage.", TERMS))
 
 # ------------------------------------------------------------------ free printable (Fridge Gallery Kit)
-KIT_CONSENT = "I'm 18 or older. Email me the kit plus WonderDraw tips and offers from Luckey Bear Creations. Unsubscribe anytime."
+KIT_CONSENT = "I'm 18 or older. Email me the kit plus WonderDraw tips and offers from Lucky Bear Creations. Unsubscribe anytime."
 KIT = f"""
 <section class="section"><div class="narrow">
   <p class="crumbs"><a href="/">WonderDraw</a> / Free printable</p>
@@ -574,7 +574,7 @@ KIT = f"""
     <div class="cta-row"><a class="btn" href="/#packages">See WonderDraw packages</a></div>
   </div>
   <h2>Who's behind this</h2>
-  <p>WonderDraw is run by Gus at Luckey Bear Creations in Minot, North Dakota. We turn a child's drawing into finished, frame-worthy art with AI image tools, and a real person checks every piece. You get a private proof within 5 business days, and a child's art is never posted anywhere unless a parent says yes. Packages start at $24.</p>
+  <p>WonderDraw is run by Gus at Lucky Bear Creations in Minot, North Dakota. We turn a child's drawing into finished, frame-worthy art with AI image tools, and a real person checks every piece. You get a private proof within 5 business days, and a child's art is never posted anywhere unless a parent says yes. Packages start at $24.</p>
 </div></section>
 <script>
 (function () {{
@@ -684,7 +684,7 @@ page("/thanks", "Send your drawing", "Upload your child's drawing for your Wonde
 # ------------------------------------------------------------------ event band / card landing
 FAIR = f"""
 <section class="section"><div class="narrow">
-  <p class="hand">Hi from Luckey Bear Creations</p>
+  <p class="hand">Hi from Lucky Bear Creations</p>
   <h1>Tapped one of our bands or cards?</h1>
   <p class="lead">Thanks for saying hi. Lucky Bear tap bands and cards are made by the same small team that runs WonderDraw, where we turn kids' drawings into finished art.</p>
   <div class="card">
@@ -697,7 +697,7 @@ FAIR = f"""
   <p>See what Lucky Bear Tap can do at <a href="https://luckybeartap.com">luckybeartap.com</a>.</p>
 </div></section>
 """
-page("/fair", "Thanks for tapping", "A thank-you from Luckey Bear Creations: your first month of WonderDraw Club for $6.", FAIR, noindex=True)
+page("/fair", "Thanks for tapping", "A thank-you from Lucky Bear Creations: your first month of WonderDraw Club for $6.", FAIR, noindex=True)
 
 # ------------------------------------------------------------------ 404
 NF = """
