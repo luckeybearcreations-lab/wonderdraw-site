@@ -2,7 +2,7 @@
 
 WonderDraw's own site, replacing the MadeThis version. Plain HTML/CSS served by a
 Cloudflare Worker (static assets only, free plan). Checkout runs on Stripe Payment
-Links in Luckey Bear Creations' own Stripe account.
+Links in Lucky Bear Creations' own Stripe account.
 
 ## Change prices or checkout links
 

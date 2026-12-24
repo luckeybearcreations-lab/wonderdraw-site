@@ -1,3 +1,9 @@
 User-agent: *
+Disallow: /admin/
+Disallow: /api/
+Disallow: /proof/
+Disallow: /final/
+Disallow: /media/
 Disallow: /thanks
+
 Sitemap: https://wonderdraw.shopluckybears.com/sitemap.xml

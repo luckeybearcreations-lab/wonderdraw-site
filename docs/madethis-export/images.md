@@ -3,7 +3,7 @@
 This workspace can't download from madethis.com or convex.cloud. Open each link in your browser and save it.
 
 ## WonderDraw
-- Logo "Luckey Bear Creations": https://madethis.com/files/290f97dc-e79d-45e3-b616-4678c03a2926
+- Logo "Lucky Bear Creations": https://madethis.com/files/290f97dc-e79d-45e3-b616-4678c03a2926
 - Hero / social photo "A child with her original colorful drawing beside its polished WonderDraw artwork": https://grandiose-goshawk-617.convex.cloud/api/storage/26704890-abca-4d19-8c08-6f7637b19973
 
 ## Lucky Bear Tap

@@ -1,6 +1,6 @@
 # WonderDraw (wonderdraw.net, redirects from wonderdraw.madethis.app)
 
-Brand line: "Little Masterpieces by Luckey Bear Creations". A creative service from Luckey Bear Creations LLC.
+Brand line: "Little Masterpieces by Lucky Bear Creations". A creative service from Lucky Bear Creations LLC.
 Meta description: "WonderDraw transforms children's drawings into artist-reviewed digital artwork and magical reveal videos."
 
 ## Home page
