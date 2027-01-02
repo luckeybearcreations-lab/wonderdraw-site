@@ -6,10 +6,17 @@ Header, footer, fonts and meta tags are shared so every page stays consistent.
 """
 import json
 import pathlib
+import sys
+
+# STOP: the pages in ../public have been edited by hand since this was last run
+# (guides, words and layout, Nov 23 to Dec 31, 2026). Running this would put the
+# old words back. Edit the pages in ../public directly, or pass --overwrite.
+if "--overwrite" not in sys.argv:
+    sys.exit("build.py is out of date and would undo newer pages. Edit public/ directly.")
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "public"
 SITE = "https://wonderdraw.shopluckybears.com"
-CLUB6_ENDS = "2027-01-01T05:59:00Z"      # CLUB6 code expires Dec 31, 11:59 PM Central
+CLUB6_ENDS = "2027-02-01T05:59:00Z"      # CLUB6 code expires Jan 31, 11:59 PM Central
 GIFT_XMAS = "2026-12-25T14:00:00Z"       # "Christmas morning" gift start (8 AM Central)
 XMAS_ENDS = "2026-12-06T05:59:00Z"       # Christmas order-by Dec 5
 PORTAL = "https://billing.stripe.com/p/login/6oU6oI7MEfzX2qT4P21sQ01"
@@ -55,7 +62,7 @@ def head(title, desc, path, noindex=False, extra=""):
 
 
 def notice():
-    return f"""<div class="notice" data-until="{CLUB6_ENDS}"><span data-until="{XMAS_ENDS}">For Christmas, order by <b>December 5</b>, or <a href="/gift">gift the Club</a>. </span><span>Club's first month is <b>$6</b> through Dec 31. <a href="/club">See the Club</a></span></div>
+    return f"""<div class="notice" data-until="{CLUB6_ENDS}"><span data-until="{XMAS_ENDS}">For Christmas, order by <b>December 5</b>, or <a href="/gift">gift the Club</a>. </span><span>Club's first month is <b>$6</b> through Jan 31. <a href="/club">See the Club</a></span></div>
 """
 
 
@@ -211,7 +218,7 @@ HOME = f"""
     </div>
     <div>
       <p class="price">$19 <small>/ month</small></p>
-      <p data-until="{CLUB6_ENDS}">First month <b>$6</b> through Dec 31. The code <span class="coupon">CLUB6</span> is already applied when you join from this button.</p>
+      <p data-until="{CLUB6_ENDS}">First month <b>$6</b> through Jan 31. The code <span class="coupon">CLUB6</span> is already applied when you join from this button.</p>
       <div class="cta-row"><a class="btn btn-sun" href="/go/club">Join the Club</a></div>
       <p class="fine"><a href="/club" style="color:#f3d38a">What's included</a> · <a href="/gift" style="color:#f3d38a">Give it as a gift</a> · <a href="{PORTAL}" style="color:#f3d38a">Manage membership</a></p>
     </div>
@@ -304,7 +311,7 @@ CLUB = f"""
   <p class="hand">Four drawings a month, every month</p>
   <h1>WonderDraw Club</h1>
   <p class="lead">Kids draw constantly. The Club turns up to four of those drawings into finished art each month, so you end the year with their imagination in a set instead of a recycling bin.</p>
-  <div class="note" data-until="{CLUB6_ENDS}"><b>First month $6 through Dec 31.</b> Join from the button below and the code CLUB6 is already applied. After that it's $19 a month.</div>
+  <div class="note" data-until="{CLUB6_ENDS}"><b>First month $6 through Jan 31.</b> Join from the button below and the code CLUB6 is already applied. After that it's $19 a month.</div>
   <div class="cta-row"><a class="btn btn-primary" href="/go/club">Join for $19/month</a><a class="btn" href="/gift">Give it as a gift</a><a class="btn btn-ghost" href="{PORTAL}">Already a member? Manage it</a></div>
 
   <h2>What you get each month</h2>
@@ -522,7 +529,7 @@ TERMS = f"""
     <li>Each paid month includes up to four drawings turned into art, each with a proof and 1 round of changes. Unused drawings stay on that month's link, which doesn't expire.</li>
     <li>Cancel any time at <a href="{PORTAL}">Manage membership</a> (enter your email to get a sign-in link). You keep the month you've paid for.</li>
     <li>Members get a 20% code for keepsakes and the one-time packages. It's sent in the welcome email.</li>
-    <li>CLUB6 offer: memberships started by December 31, 2026 with code CLUB6 pay $6 for the first month, then $19.</li>
+    <li>CLUB6 offer: memberships started by January 31, 2027 with code CLUB6 pay $6 for the first month, then $19.</li>
   </ul>
   <h2>Club gifts</h2>
   <ul>

@@ -5,6 +5,14 @@
   if (q.get("done")) { $("gift-start").hidden = true; $("gift-done").hidden = false; return; }
   var form = $("club-gift-form");
   if (!form) return;
+  // The gift card picture fills in as they type.
+  var card = document.querySelector(".gcard");
+  function show(key, text) { var el = card && card.querySelector('[data-g="' + key + '"]'); if (el) el.textContent = text; }
+  form.addEventListener("input", function () {
+    show("to", form.toName.value.trim() || "someone who draws");
+    show("from", form.from.value.trim() || "you");
+    show("months", (form.querySelector("input[name=plan]:checked") || {}).value || "3");
+  });
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var err = $("club-gift-error"), btn = form.querySelector("button[type=submit]");
