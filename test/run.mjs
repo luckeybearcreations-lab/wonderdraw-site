@@ -58,7 +58,7 @@ const call = async (path, init) => { const r = await worker.fetch(new Request("h
 let n = 0; const ok = (name) => console.log(`  ok ${++n} ${name}`);
 
 // --- checkout links ---
-const before = Date.parse("2026-12-20T12:00:00Z"), after = Date.parse("2027-01-02T12:00:00Z");
+const before = Date.parse("2026-12-20T12:00:00Z"), after = Date.parse("2027-02-02T12:00:00Z");
 const loc = (u, t) => goToCheckout(new URL(u), t).headers.get("Location");
 assert.equal(loc("https://x/go/club", before), "https://buy.stripe.com/14AdRa9UM0F3aXp95i1sQ15?prefilled_promo_code=CLUB6");
 assert.equal(loc("https://x/go/club", after), "https://buy.stripe.com/14AdRa9UM0F3aXp95i1sQ15");
@@ -66,7 +66,7 @@ assert.equal(loc("https://x/go/club?code=fair6", after), "https://buy.stripe.com
 assert.equal(loc("https://x/go/club?code=HACK", after), "https://buy.stripe.com/14AdRa9UM0F3aXp95i1sQ15");
 assert.equal(loc("https://x/go/spark", before), "https://buy.stripe.com/00w6oI8QI2Nb3uXgxK1sQ0q");
 assert.equal(loc("https://x/go/nope", before), "/#packages");
-ok("/go links and CLUB6/FAIR6 prefill (CLUB6 through Dec 31)");
+ok("/go links and CLUB6/FAIR6 prefill (CLUB6 through Jan 31)");
 let r = await call("/contact?topic=new-order&package=bundle");
 assert.equal(r.headers.get("Location"), "https://buy.stripe.com/5kQ28sgjadrP3uX0yM1sQ0s");
 ok("old package buttons go to checkout");

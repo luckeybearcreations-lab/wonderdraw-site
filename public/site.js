@@ -15,7 +15,9 @@
     if (now > Date.parse(el.getAttribute("data-until"))) el.hidden = true;
   });
   document.querySelectorAll("[data-after]").forEach(function (el) {
-    if (now < Date.parse(el.getAttribute("data-after"))) el.hidden = true;
+    // Written hidden in the page, so it never flashes early or without JavaScript.
+    var until = el.getAttribute("data-until");
+    el.hidden = now < Date.parse(el.getAttribute("data-after")) || Boolean(until && now > Date.parse(until));
   });
   // Contact form: topic is a row of tap cards. Prefill it from the link (?topic=keepsake&item=mug).
   var form = document.getElementById("contact-form");

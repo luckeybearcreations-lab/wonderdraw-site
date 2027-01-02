@@ -18,16 +18,16 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Figtree:wght@400;600;700&family=Fraunces:opsz,wght,SOFT@9..144,600..700,50..100&display=swap">
+<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <script src="/site.js" defer></script>
+<script src="/reveal.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "WonderDraw", "serviceType": "Custom art from children's drawings", "provider": {"@type": "Organization", "name": "Lucky Bear Creations LLC", "url": "https://shopluckybears.com", "address": {"@type": "PostalAddress", "addressLocality": "Minot", "addressRegion": "ND", "addressCountry": "US"}, "email": "hello@shopluckybears.com"}, "areaServed": "US", "offers": [{"@type": "Offer", "name": "Spark Sketch", "price": "24.00", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Magic Reveal", "price": "49.00", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Big Imagination Bundle", "price": "79.00", "priceCurrency": "USD"}, {"@type": "Offer", "name": "WonderDraw Club", "price": "19.00", "priceCurrency": "USD"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I send the drawing?", "acceptedAnswer": {"@type": "Answer", "text": "Right after checkout you land on an upload page. Snap a photo of the drawing, pick a style, tell us the story behind it, and send. If that page doesn't open for any reason, just reply to your Stripe receipt email with the photo."}}, {"@type": "Question", "name": "What kind of photo works best?", "acceptedAnswer": {"@type": "Answer", "text": "A flat phone photo in daylight, filling the frame, with no shadows across the paper. JPG, PNG, WEBP or HEIC up to 15 MB. Our photo guide has seven quick tips."}}, {"@type": "Question", "name": "How is the art made?", "acceptedAnswer": {"@type": "Answer", "text": "We use AI image tools to turn the drawing into finished art, then a real person at Lucky Bear Creations checks every piece. If it doesn't look like your child's drawing anymore, we redo it before you ever see it."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "You'll get a private proof within 5 business days of sending the drawing."}}, {"@type": "Question", "name": "How early should I order for a holiday or birthday?", "acceptedAnswer": {"@type": "Answer", "text": "About 3 weeks ahead. That leaves time for the proof, any changes and a keepsake if you want one."}}, {"@type": "Question", "name": "What if we want changes?", "acceptedAnswer": {"@type": "Answer", "text": "Magic Reveal includes 1 round of changes and the Big Imagination Bundle includes 2. Club members get 1 round each month. Tell us what to change in plain words on the proof page."}}, {"@type": "Question", "name": "Is my child's drawing kept private?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Drawings, stories and proofs are private by default and only used to make your order. We never post a child's art anywhere unless a parent says yes separately."}}, {"@type": "Question", "name": "Can I give it as a gift?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. After checkout you can email the upload link to grandma, an aunt or whoever has the drawing. They upload it, and they get the reveal."}}, {"@type": "Question", "name": "Can we use the art for a business?", "acceptedAnswer": {"@type": "Answer", "text": "Packages are for personal family use. Ask us first for anything commercial."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="notice" data-until="2027-01-01T05:59:00Z"><span>Club's first month is <b>$6</b> for a limited time only. <a href="/club">See the Club</a></span></div>
+<div class="notice" data-after="2027-01-01T05:59:00Z" data-until="2027-01-23T05:59:00Z" hidden><span>For Valentine's Day, order by <b>January 22</b>. <a href="/guides/gift-ideas">Gift ideas</a></span></div>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/"><img src="/images/logo-256.webp" alt="" width="44" height="44"><span>WonderDraw<small>by Lucky Bear Creations</small></span></a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
@@ -36,21 +36,24 @@
 <main id="main">
 
 <section class="hero"><div class="wrap hero-grid">
-  <div>
-    <p class="hand">The fridge drawing, all grown up</p>
-    <h1>Your kid drew it. We make it <span class="squiggle">look like the book</span> they imagined.</h1>
-    <p class="lead">Send us a photo of your child's drawing. We turn it into finished, frame-worthy art that still looks like <em>their</em> picture, and you see a private proof before anything is final.</p>
-    <div class="cta-row"><a class="btn btn-primary" href="#packages">See prices, from $24</a><a class="btn btn-ghost" href="#how-it-works">How it works</a></div>
-    <ul class="trust"><li>Proof in 5 business days</li><li>Checked by a real person</li><li>Private by default</li></ul>
+  <div class="hero-words">
+    <h1><span class="line">Your kid drew it.</span> We make it look like <span class="squiggle">the book</span> they imagined.</h1>
+    <p class="lead">Send a photo of the drawing. We turn it into finished, frame-worthy art that still looks like <em>their</em> picture, and you see a private proof before anything is final.</p>
+    <div class="cta-row"><a class="btn btn-primary" href="#packages">See prices, from $24</a><a class="text-link" href="#how-it-works">How it works</a></div>
+    <p class="promise">Private proof in 5 business days, checked by a real person first.</p>
   </div>
-  <div class="polaroids" aria-label="Example of a drawing and the finished art">
-    <figure class="polaroid one"><span class="tape"></span><span class="example-tag">Example</span><img src="/images/example-drawing.svg" alt="Example crayon drawing of a brown dog named Biscuit" width="600" height="600"><figcaption>the drawing</figcaption></figure>
-    <figure class="polaroid two"><span class="tape"></span><img src="/images/example-art.svg" alt="The same dog painted in a storybook style" width="600" height="600" loading="lazy"><figcaption>the art</figcaption></figure>
-  </div>
+  <figure class="wipe">
+    <span class="tape" aria-hidden="true"></span>
+    <div class="reveal" data-reveal>
+      <img src="/images/example-art.svg" alt="The same dog painted in a storybook style" width="600" height="600">
+      <div class="reveal-before"><img src="/images/example-drawing.svg" alt="Example crayon drawing of a brown dog named Biscuit" width="600" height="600"></div>
+      <input type="range" min="0" max="100" value="52" aria-label="Slide between the drawing and the finished art">
+    </div>
+    <figcaption><b>Biscuit, before and after</b><span>Drag the handle. This one is our example.</span></figcaption>
+  </figure>
 </div></section>
 
 <section id="how-it-works" class="section band"><div class="wrap">
-  <p class="hand">Four steps, no app to download</p>
   <h2>How it works</h2>
   <ol class="steps">
     <li><h3>Pick a package</h3><p>Choose one below and pay securely with Stripe.</p></li>
@@ -58,14 +61,16 @@
     <li><h3>See your proof</h3><p>Within 5 business days you get a private before-and-after reveal to look over with your kid.</p></li>
     <li><h3>Keep it forever</h3><p>Approve it and download the full-size art. Add a canvas or mug if you like.</p></li>
   </ol>
+  <div class="looks"><p>Four looks to pick from</p><ul>
+    <li><i class="sw-storybook"></i>Storybook</li><li><i class="sw-watercolor"></i>Watercolor</li><li><i class="sw-cartoon3d"></i>3D cartoon</li><li><i class="sw-papercut"></i>Paper cut-out</li>
+  </ul></div>
 </div></section>
 
 <section id="packages" class="section"><div class="wrap">
-  <p class="hand">One drawing, or four every month</p>
   <h2>Packages &amp; prices</h2>
   <p class="lead">Every package starts with a private, watermarked proof. You only get final files once you're happy.</p>
   <div class="card picker" id="pkg-picker">
-    <p class="hand">Not sure which one? Tap your answers.</p>
+    <p class="picker-lead">Not sure which one? Tap your answers.</p>
     <div data-step="who">
       <h3>Who is it for?</h3>
       <div class="taps"><button type="button" class="tap" data-a="family">Our family</button><button type="button" class="tap" data-a="gift">A gift for someone</button></div>
@@ -105,16 +110,15 @@
 
   <div class="club" id="club">
     <div>
-      <p class="hand">For kids who never stop drawing</p>
       <h2>WonderDraw Club</h2>
       <p>Up to four drawings turned into finished art every month. By December you've got a whole year of their imagination, in order.</p>
       <ul><li>Up to 4 drawings a month, each with a private proof</li><li>1 round of changes on each drawing</li><li>20% off canvases, mugs and other packages</li><li>Cancel anytime in two clicks</li></ul>
     </div>
     <div>
       <p class="price">$19 <small>/ month</small></p>
-      <p data-until="2027-01-01T05:59:00Z">First month <b>$6</b> for a limited time only. The code <span class="coupon">CLUB6</span> is already applied when you join from this button.</p>
+      <p data-until="2027-02-01T05:59:00Z">First month <b>$6</b> through Jan 31. The code <span class="coupon">CLUB6</span> is already applied when you join from this button.</p>
       <div class="cta-row"><a class="btn btn-sun" href="/go/club">Join the Club</a></div>
-      <p class="fine"><a href="/club" style="color:#f3d38a">What's included</a> · <a href="/gift" style="color:#f3d38a">Give it as a gift</a> · <a href="https://billing.stripe.com/p/login/6oU6oI7MEfzX2qT4P21sQ01" style="color:#f3d38a">Manage membership</a></p>
+      <p class="fine"><a href="/club">What's included</a> · <a href="/gift">Give it as a gift</a> · <a href="https://billing.stripe.com/p/login/6oU6oI7MEfzX2qT4P21sQ01">Manage membership</a></p>
     </div>
   </div>
 </div></section>
@@ -133,7 +137,7 @@
   </div>
 </div></section>
 
-<section class="section"><div class="wrap grid-2">
+<section class="section"><div class="wrap grid-2 split">
   <div>
     <h2>Make it a gift</h2>
     <p>Grandparents, aunts, godparents: you can buy WonderDraw for a family and send them the upload link. They snap the drawing, you both get the reveal. Or give 3, 6 or 12 prepaid months of the Club.</p>
@@ -161,11 +165,11 @@
       <p class="fine">Questions? <a href="mailto:hello@shopluckybears.com">hello@shopluckybears.com</a></p></div></div>
     <div class="foot-sites"><a href="https://shopluckybears.com">shopluckybears.com</a><a href="https://luckybeartap.com">luckybeartap.com</a></div>
   </div>
-  <div><h4>WonderDraw</h4><ul>
+  <div><h3 class="foot-h">WonderDraw</h3><ul>
     <li><a href="/#how-it-works">How it works</a></li><li><a href="/#packages">Packages &amp; prices</a></li>
     <li><a href="/club">WonderDraw Club</a></li><li><a href="/keepsakes">Canvas &amp; mug keepsakes</a></li>
-    <li><a href="/guides">Guides for parents</a></li></ul></div>
-  <div><h4>Help</h4><ul>
+    <li><a href="/guides">Guides for parents</a></li><li><a href="/fridge-gallery-kit">Free fridge gallery kit</a></li></ul></div>
+  <div><h3 class="foot-h">Help</h3><ul>
     <li><a href="/contact">Contact &amp; support</a></li><li><a href="https://billing.stripe.com/p/login/6oU6oI7MEfzX2qT4P21sQ01">Manage Club membership</a></li>
     <li><a href="/privacy-consent">Privacy &amp; guardian consent</a></li><li><a href="/terms">Terms &amp; order expectations</a></li></ul></div>
 </div>

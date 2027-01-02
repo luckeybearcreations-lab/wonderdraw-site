@@ -35,7 +35,7 @@ const NEW_CLUB_PRICE = CLUB_PRICES[0], NEW_CLUB_PRODUCT = CLUB_PRODUCTS[0];
 const MEMBER_COUPON = "WD-MEMBER20";
 const STRIPE_VERSION = "2025-09-30.clover";
 // CLUB6 is pre-applied on the Club link until the code itself expires (Dec 31, 11:59 PM Central).
-const CLUB6_ENDS = Date.parse("2027-01-01T05:59:00Z");
+const CLUB6_ENDS = Date.parse("2027-02-01T05:59:00Z");
 // Codes /go/club may pre-apply when a page asks for them (?code=FAIR6).
 const PREFILL_CODES = ["FAIR6", "CLUB6"];
 
@@ -926,8 +926,8 @@ function redirect(location, status = 303) {
 function page(title, body, status = 200) {
   return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} | WonderDraw</title><meta name="robots" content="noindex, nofollow"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Figtree:wght@400;600;700&family=Fraunces:opsz,wght,SOFT@9..144,600..700,50..100&display=swap">
+<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css"></head>
 <body><header class="site-header"><div class="wrap"><a class="brand" href="/"><img src="/images/logo-256.webp" alt="" width="44" height="44"><span>WonderDraw<small>by Lucky Bear Creations</small></span></a></div></header>
 <main id="main"><section class="section"><div class="narrow"><h1>${esc(title)}</h1>${body}</div></section></main>
