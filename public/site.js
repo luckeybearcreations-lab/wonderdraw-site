@@ -11,6 +11,14 @@
   // Anything marked data-until="ISO date" disappears after that moment,
   // and data-after="ISO date" only shows after it. Keeps holiday copy honest.
   var now = Date.now();
+  // Valentine's 2027: the banner opens the gift page, and gives the late date from January 23 to 29.
+  document.querySelectorAll('.notice[data-until="2027-01-23T05:59:00Z"]').forEach(function (el) {
+    var late = now > Date.parse("2027-01-23T05:59:00Z");
+    if (late) el.setAttribute("data-until", "2027-01-30T05:59:00Z");
+    el.firstElementChild.innerHTML = late
+      ? 'Running late for Valentine\'s Day? Order by <b>January 29</b>. <a href="/valentines">See what still works</a>'
+      : 'For Valentine\'s Day, order by <b>January 22</b>. <a href="/valentines">See the gifts</a>';
+  });
   document.querySelectorAll("[data-until]").forEach(function (el) {
     if (now > Date.parse(el.getAttribute("data-until"))) el.hidden = true;
   });
