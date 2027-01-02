@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-labelledby="t">
+  <title id="t">Example: the same heart finished as a storybook painting</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd0f0"/><stop offset=".55" stop-color="#fbdcd3"/><stop offset=".85" stop-color="#f8e7c8"/></linearGradient>
+    <radialGradient id="sunG"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#f6c24c"/><stop offset="1" stop-color="#f3b33d" stop-opacity="0"/></radialGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fbf7f"/><stop offset="1" stop-color="#3d8a5a"/></linearGradient>
+    <radialGradient id="red" cx=".34" cy=".26" r=".85"><stop offset="0" stop-color="#ff8f78"/><stop offset=".45" stop-color="#e4482e"/><stop offset="1" stop-color="#9c2418"/></radialGradient>
+    <radialGradient id="pink" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffc0d6"/><stop offset="1" stop-color="#d75a8c"/></radialGradient>
+    <filter id="paint" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="5"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter>
+    <filter id="soft" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#sky)"/>
+  <circle cx="84" cy="84" r="110" fill="url(#sunG)"/><circle cx="84" cy="84" r="38" fill="#f8c94f"/>
+  <g fill="#fff" opacity=".85" filter="url(#paint)"><ellipse cx="250" cy="70" rx="62" ry="20"/><ellipse cx="292" cy="58" rx="40" ry="24"/><ellipse cx="540" cy="300" rx="58" ry="17"/><ellipse cx="40" cy="330" rx="56" ry="16"/></g>
+  <path d="M-20 446c126-50 260 0 380-26s170-6 264-24V640H-20z" fill="#9ad0a0" filter="url(#paint)"/>
+  <path d="M-20 504c96-26 210 10 320-8s216 4 324-12V640H-20z" fill="url(#hill)" filter="url(#paint)"/>
+  <g><g fill="#fff"><circle cx="70" cy="532" r="9"/><circle cx="134" cy="560" r="8"/><circle cx="506" cy="548" r="9"/><circle cx="448" cy="572" r="7"/><circle cx="560" cy="524" r="7"/></g><g fill="#f3b33d"><circle cx="70" cy="532" r="4"/><circle cx="134" cy="560" r="3.5"/><circle cx="506" cy="548" r="4"/><circle cx="448" cy="572" r="3"/><circle cx="560" cy="524" r="3"/></g></g>
+  <ellipse cx="304" cy="520" rx="130" ry="15" fill="#1f4430" opacity=".4" filter="url(#soft)"/>
+  <g filter="url(#paint)" fill="none" stroke="#5a2018" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M268 400l-8 104M330 400l10 104"/><path d="M160 290c-38 6-62-14-82-38M442 282c36-2 58-26 74-54"/>
+  </g>
+  <g filter="url(#paint)"><ellipse cx="248" cy="512" rx="30" ry="14" fill="#3d8fd1"/><ellipse cx="354" cy="512" rx="30" ry="14" fill="#3d8fd1"/><circle cx="74" cy="246" r="17" fill="#fff"/><circle cx="520" cy="222" r="17" fill="#fff"/></g>
+  <path d="M298 428C214 372 150 306 152 236c2-54 42-88 84-84 30 2 52 22 64 48 14-28 38-48 70-48 46 0 80 38 78 88-4 70-70 134-150 188z" fill="url(#red)" filter="url(#paint)"/>
+  <path d="M186 232c0-28 18-46 40-48" stroke="#ffd9cf" stroke-width="13" stroke-linecap="round" fill="none" opacity=".8"/>
+  <g fill="#ff9d8c" opacity=".7"><ellipse cx="214" cy="284" rx="20" ry="13"/><ellipse cx="386" cy="280" rx="20" ry="13"/></g>
+  <circle cx="252" cy="244" r="15" fill="#2b2a33"/><circle cx="257" cy="238" r="5" fill="#fff"/><circle cx="346" cy="240" r="15" fill="#2b2a33"/><circle cx="351" cy="234" r="5" fill="#fff"/>
+  <path d="M238 288c20 52 98 54 118-4z" fill="#5a1410"/><path d="M262 318c18 16 56 16 74 0-8-14-62-16-74 0z" fill="#ff9d8c"/>
+  <path d="M484 100c-16-22-44-4-32 18 8 14 22 20 32 32 8-14 24-20 30-36 8-22-20-38-30-14z" fill="url(#pink)" filter="url(#paint)"/>
+  <g fill="#e88aae" opacity=".75"><path d="M392 52c-6-9-18-2-13 7 3 6 9 8 13 13 3-6 10-8 12-15 3-9-8-15-12-5z"/><path d="M560 168c-5-7-14-1-10 6 2 4 7 6 10 10 2-5 8-6 9-12 3-7-6-11-9-4z"/></g>
+</svg>
